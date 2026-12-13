@@ -846,10 +846,14 @@
       return;
     }
 
-    const maxHouse = (!isAdManagerQuery && ADSENSE_CFG.maxHouseAdsOnPage) ? Number(ADSENSE_CFG.maxHouseAdsOnPage) : Infinity;
-    let renderedCount = 0;
+    const configuredSlots = ADSENSE_CFG.slots || {};
+    const slotKeys = Object.keys(configuredSlots);
+    const useCuratedDistribution = !isAdManagerQuery && slotKeys.length > 0;
+    const compactSlots = new Set(["in-dates", "between-about-benefits", "between-eligibility-docs", "between-gallery-video", "pre-faq"]);
+
     hosts.forEach((host) => {
-      if (renderedCount >= maxHouse) {
+      const slotName = host.dataset.adSlot;
+      if (useCuratedDistribution && !configuredSlots[slotName]) {
         host.innerHTML = "";
         if (host.parentElement && host.parentElement.classList.contains("ad-wrapper")) {
           host.parentElement.style.display = "none";
@@ -859,8 +863,9 @@
       if (host.parentElement && host.parentElement.classList.contains("ad-wrapper")) {
         host.parentElement.style.display = "";
       }
+      host.classList.toggle("ad-slot--compact", compactSlots.has(slotName));
+      host.classList.toggle("ad-slot--large", slotName === "top" || slotName === "below-hero" || slotName === "above-footer");
       renderSingleAdHost(host);
-      renderedCount++;
     });
     renderStickyMobileAd();
   }

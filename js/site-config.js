@@ -23,17 +23,24 @@ window.SITE_CONFIG = {
     // Set enabled: true and enter your real ca-pub-... ID once approved/configured
     enabled: false,
     publisherId: "ca-pub-XXXXXXXXXXXXXXXX",
-    // Recommended 4 policy-compliant placements (instead of 20)
+    // Maximum policy-safe placements distributed across the entire page (10 of 17 slots)
+    // Plus enable Google AdSense "Auto Ads" (Anchor + Vignette) in your AdSense dashboard for highest RPM
     slots: {
       "top": "1111111111",
       "below-hero": "2222222222",
-      "mid-content": "3333333333",
-      "above-footer": "4444444444"
+      "in-dates": "3333333333",
+      "between-about-benefits": "4444444444",
+      "between-eligibility-docs": "5555555555",
+      "sidebar-1": "6666666666",
+      "sidebar-2": "7777777777",
+      "between-gallery-video": "8888888888",
+      "pre-faq": "9999999999",
+      "above-footer": "1010101010"
     },
     // Set true to hide the local demo Ad Manager UI from normal visitors
     // Visitors can still open it anytime by appending ?admanager=1 to the URL
     hideDemoAdManagerInProd: true,
-    // Limit simultaneous visible demo/house ads in production for Better Ads Standards
-    maxHouseAdsOnPage: 4
+    // Show up to 10 well-spaced house/demo ads across the full page (Better Ads Standards compliant)
+    maxHouseAdsOnPage: 10
   }
 };
