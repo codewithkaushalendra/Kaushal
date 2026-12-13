@@ -15,3 +15,11 @@ This is an independent informational portal and **NOT** an official government w
 
 ## Run Locally
 Serve the project folder with any static HTTP server (for example `npx serve .` or `python -m http.server 8181`) and open `http://localhost:8181/`.
+
+
+## Indian Web Compliance & Google AdSense Setup
+Before deploying to production:
+1. Update `js/site-config.js` with your live `siteUrl`, `contactEmail`, `grievanceEmail`, `publisherName`, and your Google AdSense `publisherId` (`ca-pub-...`) + `slots` (set `adsense.enabled: true`).
+2. Update `ads.txt`, `robots.txt`, and `sitemap.xml` with your real Google AdSense Publisher ID and live domain.
+3. Policy pages included for **IT Rules 2021**, **DPDP Act 2023**, and **Google AdSense**: `about.html`, `privacy-policy.html`, `terms.html`, `disclaimer.html`, and `contact.html`.
+4. To access the local demo Ad Manager studio in production, append `?admanager=1` to the URL.

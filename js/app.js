@@ -6,7 +6,12 @@
   "use strict";
 
   const DATA = window.KAMAL_DATA;
-  let currentLang = "hi";
+  const SITE_CFG = window.SITE_CONFIG || {};
+  const ADSENSE_CFG = SITE_CFG.adsense || {};
+  const isAdManagerQuery = new URLSearchParams(window.location.search).get("admanager") === "1";
+  const STORAGE_LANG_KEY = "cm_kamal_lang";
+  const STORAGE_CONSENT_KEY = "cm_kamal_consent_v1";
+  let currentLang = localStorage.getItem(STORAGE_LANG_KEY) === "en" ? "en" : "hi";
   let heroIndex = 0;
   let heroTimer = null;
   let annIndex = 0;
@@ -733,8 +738,130 @@
     document.body.style.overflow = "hidden";
   }
 
+  function hasValidAdSenseConfig() {
+    return Boolean(
+      ADSENSE_CFG.enabled &&
+      ADSENSE_CFG.publisherId &&
+      !/XXXX/i.test(ADSENSE_CFG.publisherId)
+    );
+  }
+
+  function loadAdSenseHeadScript() {
+    if (!hasValidAdSenseConfig()) return;
+    if (document.querySelector('script[data-adsense-head="1"]')) return;
+    const consent = localStorage.getItem(STORAGE_CONSENT_KEY);
+    if (consent === "essential") {
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.requestNonPersonalizedAds = 1;
+    }
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CFG.publisherId)}`;
+    s.crossOrigin = "anonymous";
+    s.setAttribute("data-adsense-head", "1");
+    document.head.appendChild(s);
+  }
+
+  function applyProductionAdVisibility() {
+    const hideManager = Boolean(ADSENSE_CFG.hideDemoAdManagerInProd) && !isAdManagerQuery;
+    const managerSection = document.getElementById("ad-manager");
+    if (managerSection && hideManager) {
+      managerSection.style.display = "none";
+    }
+    document.querySelectorAll('a[href="#ad-manager"]').forEach((link) => {
+      if (hideManager) link.style.display = "none";
+    });
+  }
+
+  function initDpdpConsentBanner() {
+    const banner = document.getElementById("dpdpConsentBanner");
+    if (!banner) return;
+    const existing = localStorage.getItem(STORAGE_CONSENT_KEY);
+    if (!existing) {
+      banner.classList.remove("hidden");
+    }
+
+    const acceptBtn = document.getElementById("consentAcceptBtn");
+    const rejectBtn = document.getElementById("consentRejectBtn");
+    const openSettingsBtn = document.getElementById("openCookieSettingsBtn");
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", () => {
+        localStorage.setItem(STORAGE_CONSENT_KEY, "all");
+        banner.classList.add("hidden");
+        loadAdSenseHeadScript();
+      });
+    }
+    if (rejectBtn) {
+      rejectBtn.addEventListener("click", () => {
+        localStorage.setItem(STORAGE_CONSENT_KEY, "essential");
+        banner.classList.add("hidden");
+        loadAdSenseHeadScript();
+      });
+    }
+    if (openSettingsBtn) {
+      openSettingsBtn.addEventListener("click", () => {
+        banner.classList.remove("hidden");
+      });
+    }
+  }
+
+  function renderRealAdSenseSlot(host, slotId) {
+    const label = currentLang === "hi" ? "विज्ञापन" : "Advertisement";
+    host.innerHTML = `
+      <div class="adsense-live-wrap">
+        <span class="adsense-live-label">${label}</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="${escapeHtml(ADSENSE_CFG.publisherId)}"
+             data-ad-slot="${escapeHtml(slotId)}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+    `;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (_) {}
+  }
+
   function renderAllAdSlots() {
-    document.querySelectorAll("[data-ad-slot]").forEach((host) => renderSingleAdHost(host));
+    const hosts = Array.from(document.querySelectorAll("[data-ad-slot]"));
+    if (hasValidAdSenseConfig() && !isAdManagerQuery) {
+      const configuredSlots = ADSENSE_CFG.slots || {};
+      hosts.forEach((host) => {
+        const slotName = host.dataset.adSlot;
+        const slotId = configuredSlots[slotName];
+        if (slotId) {
+          host.style.display = "";
+          renderRealAdSenseSlot(host, slotId);
+        } else {
+          host.innerHTML = "";
+          if (host.parentElement && host.parentElement.classList.contains("ad-wrapper")) {
+            host.parentElement.style.display = "none";
+          }
+        }
+      });
+      const stickyBar = document.getElementById("stickyMobileAd");
+      if (stickyBar) stickyBar.classList.add("hidden");
+      return;
+    }
+
+    const maxHouse = (!isAdManagerQuery && ADSENSE_CFG.maxHouseAdsOnPage) ? Number(ADSENSE_CFG.maxHouseAdsOnPage) : Infinity;
+    let renderedCount = 0;
+    hosts.forEach((host) => {
+      if (renderedCount >= maxHouse) {
+        host.innerHTML = "";
+        if (host.parentElement && host.parentElement.classList.contains("ad-wrapper")) {
+          host.parentElement.style.display = "none";
+        }
+        return;
+      }
+      if (host.parentElement && host.parentElement.classList.contains("ad-wrapper")) {
+        host.parentElement.style.display = "";
+      }
+      renderSingleAdHost(host);
+      renderedCount++;
+    });
     renderStickyMobileAd();
   }
 
@@ -1150,6 +1277,9 @@
      Event Wiring & Init
      ------------------------------------------------------------------------ */
   function init() {
+    applyProductionAdVisibility();
+    initDpdpConsentBanner();
+    loadAdSenseHeadScript();
     loadAds();
     applyStaticTranslations();
     renderHeroSlider();
@@ -1169,6 +1299,7 @@
     if (langBtn) {
       langBtn.addEventListener("click", () => {
         currentLang = currentLang === "hi" ? "en" : "hi";
+        localStorage.setItem(STORAGE_LANG_KEY, currentLang);
         applyStaticTranslations();
         renderHeroSlider();
         renderGallery();

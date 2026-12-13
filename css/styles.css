@@ -1592,7 +1592,13 @@ button {
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
   }
 }
 
@@ -2082,3 +2088,82 @@ button {
   color: #fff;
 }
 
+
+
+/* ==========================================================================
+   Indian Compliance (DPDP Consent Banner), Footer Cookie Button & AdSense
+   ========================================================================== */
+.footer-cookie-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  text-align: left;
+}
+.footer-cookie-btn:hover {
+  color: #fdba74;
+}
+
+.consent-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 95;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid var(--saffron, #ea580c);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  padding: 16px 18px;
+}
+.consent-banner.hidden {
+  display: none;
+}
+.consent-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.consent-banner-text {
+  flex: 1 1 320px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #334155;
+}
+.consent-banner-text p {
+  margin: 4px 0 0;
+}
+.consent-banner-text a {
+  color: var(--saffron, #ea580c);
+  text-decoration: underline;
+}
+.consent-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adsense-live-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.adsense-live-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 6px;
+}
