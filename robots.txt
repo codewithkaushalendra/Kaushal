@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://kaushal.in/sitemap.xml
+Sitemap: https://kaushalup.in/sitemap.xml
