@@ -8,13 +8,13 @@ window.SITE_CONFIG = {
   siteNameHi: "सीएम कमल योजना पोर्टल",
   siteNameEn: "CM Kamal Yojana Portal",
   // Replace with your live domain (without trailing slash) after deployment
-  siteUrl: "https://cmkamalyojana.example.in",
+  siteUrl: "https://kaushal.in",
 
   // Indian Web Compliance (IT Rules 2021 & DPDP Act 2023)
   publisherName: "Kaushalendra Singh & Editorial Team",
-  contactEmail: "contact@cmkamalyojana.example.in",
+  contactEmail: "contact@kaushal.in",
   grievanceOfficerName: "Grievance Officer (CM Kamal Info Portal)",
-  grievanceEmail: "grievance@cmkamalyojana.example.in",
+  grievanceEmail: "grievance@kaushal.in",
   grievanceAddress: "Lucknow, Uttar Pradesh, India",
   jurisdiction: "Lucknow, Uttar Pradesh, India",
 

@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cmkamalyojana.example.in/</loc>
+    <loc>https://kaushal.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cmkamalyojana.example.in/about.html</loc>
+    <loc>https://kaushal.in/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cmkamalyojana.example.in/contact.html</loc>
+    <loc>https://kaushal.in/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cmkamalyojana.example.in/privacy-policy.html</loc>
+    <loc>https://kaushal.in/privacy-policy.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cmkamalyojana.example.in/terms.html</loc>
+    <loc>https://kaushal.in/terms.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cmkamalyojana.example.in/disclaimer.html</loc>
+    <loc>https://kaushal.in/disclaimer.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

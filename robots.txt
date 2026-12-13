@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://cmkamalyojana.example.in/sitemap.xml
+Sitemap: https://kaushal.in/sitemap.xml
